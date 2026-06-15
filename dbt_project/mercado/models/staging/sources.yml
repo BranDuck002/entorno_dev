@@ -1,0 +1,58 @@
+version: 2
+
+# Sources = tablas staging.stg_* que PySpark cargó en mercado.duckdb
+# (vía scripts/staging_to_duckdb.py). Este es el CONTRATO entre el bloque
+# PySpark y el bloque dbt: mientras el schema de estas tablas se respete,
+# dbt no depende de cómo PySpark las construyó.
+#
+# Los tests aquí son la validación POST-escritura (declarativa). El quality
+# gate PRE-escritura vive en scripts/quality_checks.py.
+
+sources:
+  - name: staging
+    schema: staging
+    database: mercado          # DuckDB usa el nombre del archivo como database
+    description: "Tablas de staging cargadas por PySpark en /workspace/data/warehouse/mercado.duckdb"
+    tables:
+      - name: stg_clientes
+        description: "Clientes unificados (3 fuentes: cdmx, gdl_mty, resto) con limpieza estructural. Partición: origin."
+        columns:
+          - name: customer_id
+            description: "PK de cliente."
+            tests: [unique, not_null]
+          - name: origin
+            description: "Fuente de origen (columna de partición)."
+            tests:
+              - accepted_values:
+                  values: ['cdmx', 'gdl_mty', 'resto']
+
+      - name: stg_productos
+        description: "Catálogo de productos con categoría/subcategoría separadas y precio limpio."
+        columns:
+          - name: sku
+            description: "PK de producto (solo dígitos)."
+            tests: [unique, not_null]
+
+      - name: stg_ordenes
+        description: "Órdenes unificadas 2022-2024. Puede tener varios registros por order_id (reintentos); el canónico se resuelve en intermediate."
+        columns:
+          - name: order_id
+            description: "ID de orden (NO único en staging: reintentos)."
+            tests: [not_null]
+          - name: customer_id
+            tests: [not_null]
+          - name: sku_product
+            description: "SKU del producto comprado (FK lógica a stg_productos.sku)."
+
+      - name: stg_devoluciones
+        description: "Devoluciones con razón clasificada por RegEx en PySpark (Regla 3)."
+        columns:
+          - name: return_id
+            tests: [unique, not_null]
+          - name: order_id
+            tests: [not_null]
+          - name: return_category
+            description: "Categoría de devolución (Regla 3)."
+            tests:
+              - accepted_values:
+                  values: ['PRODUCTO_DAÑADO', 'TALLA_INCORRECTA', 'NO_LLEGO', 'ARREPENTIMIENTO', 'OTRO']

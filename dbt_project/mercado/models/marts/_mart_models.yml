@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: mart_orders
+    description: "Tabla final de órdenes enriquecidas para BI."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: sales_channel
+        tests:
+          - accepted_values:
+              values: ['MERCADOLIBRE', 'AMAZON', 'TIENDA_PROPIA', 'OTRO']
+      - name: net_amount
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: mart_customers
+    description: "Tabla final de clientes con segmentación completa (Reglas 4, 5, 7)."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: value_segment
+        tests:
+          - accepted_values:
+              values: ['ALTO', 'MEDIO', 'BAJO', 'SIN_COMPRAS']
+      - name: is_active
+        tests: [not_null]
+      - name: is_recurring
+        tests: [not_null]
+
+  - name: mart_returns
+    description: "Tabla final de devoluciones con contexto."
+    columns:
+      - name: return_id
+        tests: [unique, not_null]
+      - name: return_category
+        tests:
+          - accepted_values:
+              values: ['PRODUCTO_DAÑADO', 'TALLA_INCORRECTA', 'NO_LLEGO', 'ARREPENTIMIENTO', 'OTRO']
+
+  - name: mart_sales_summary
+    description: "Métricas agregadas por año/mes/canal/categoría con tasa de devolución."
+    columns:
+      - name: sales_channel
+        tests:
+          - accepted_values:
+              values: ['MERCADOLIBRE', 'AMAZON', 'TIENDA_PROPIA', 'OTRO']

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_orders_canonical
+    description: "Un registro canónico por order_id (Regla 6)."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: is_confirmed
+        tests: [not_null]
+
+  - name: int_orders_valid
+    description: "Órdenes canónicas con flag de validez (Regla 1)."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: is_valid_order
+        tests: [not_null]
+
+  - name: int_orders_enriched
+    description: "Órdenes con canal normalizado (Regla 2) y datos de producto."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: sales_channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MERCADOLIBRE', 'AMAZON', 'TIENDA_PROPIA', 'OTRO']
+      - name: net_amount
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: int_returns_matched
+    description: "Devoluciones con contexto de su orden y flag de plazo."
+    columns:
+      - name: return_id
+        tests: [unique, not_null]
+      - name: return_category
+        tests:
+          - accepted_values:
+              values: ['PRODUCTO_DAÑADO', 'TALLA_INCORRECTA', 'NO_LLEGO', 'ARREPENTIMIENTO', 'OTRO']
+
+  - name: int_customers_orders
+    description: "Métricas por cliente (Reglas 4, 5, 7) sobre órdenes válidas."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: is_recurring
+        tests: [not_null]

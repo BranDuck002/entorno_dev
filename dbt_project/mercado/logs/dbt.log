@@ -1,0 +1,148 @@
+[0m08:01:56.165703 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77007a868450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77007a870a90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77007a70a710>]}
+
+
+============================== 08:01:56.171373 | 9a08c751-1f2f-45c8-abae-3fb1c8dbf46a ==============================
+[0m08:01:56.171373 [info ] [MainThread]: Running with dbt=1.8.4
+[0m08:01:56.175214 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/root/.dbt', 'fail_fast': 'False', 'version_check': 'True', 'log_path': '/workspace/dbt_project/mercado/logs', 'debug': 'False', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'log_format': 'default', 'static_parser': 'True', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': 'None', 'invocation_command': 'dbt debug', 'send_anonymous_usage_stats': 'True'}
+[0m08:01:56.215237 [info ] [MainThread]: dbt version: 1.8.4
+[0m08:01:56.217687 [info ] [MainThread]: python version: 3.11.15
+[0m08:01:56.220312 [info ] [MainThread]: python path: /usr/local/bin/python3.11
+[0m08:01:56.222882 [info ] [MainThread]: os info: Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+[0m08:01:56.330429 [info ] [MainThread]: Using profiles dir at /root/.dbt
+[0m08:01:56.332917 [info ] [MainThread]: Using profiles.yml file at /root/.dbt/profiles.yml
+[0m08:01:56.334723 [info ] [MainThread]: Using dbt_project.yml file at /workspace/dbt_project/mercado/dbt_project.yml
+[0m08:01:56.337521 [info ] [MainThread]: adapter type: duckdb
+[0m08:01:56.339804 [info ] [MainThread]: adapter version: 1.8.1
+[0m08:01:56.416014 [info ] [MainThread]: Configuration:
+[0m08:01:56.418776 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m08:01:56.420744 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m08:01:56.422372 [info ] [MainThread]: Required dependencies:
+[0m08:01:56.424889 [debug] [MainThread]: Executing "git --help"
+[0m08:01:56.433451 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m08:01:56.435859 [debug] [MainThread]: STDERR: "b''"
+[0m08:01:56.437931 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m08:01:56.439817 [info ] [MainThread]: Connection:
+[0m08:01:56.442496 [info ] [MainThread]:   database: mercado
+[0m08:01:56.444506 [info ] [MainThread]:   schema: main
+[0m08:01:56.447003 [info ] [MainThread]:   path: /workspace/data/warehouse/mercado.duckdb
+[0m08:01:56.449104 [info ] [MainThread]:   config_options: None
+[0m08:01:56.450675 [info ] [MainThread]:   extensions: None
+[0m08:01:56.452469 [info ] [MainThread]:   settings: None
+[0m08:01:56.454420 [info ] [MainThread]:   external_root: .
+[0m08:01:56.456560 [info ] [MainThread]:   use_credential_provider: None
+[0m08:01:56.459542 [info ] [MainThread]:   attach: None
+[0m08:01:56.461635 [info ] [MainThread]:   filesystems: None
+[0m08:01:56.464589 [info ] [MainThread]:   remote: None
+[0m08:01:56.466341 [info ] [MainThread]:   plugins: None
+[0m08:01:56.468585 [info ] [MainThread]:   disable_transactions: False
+[0m08:01:56.470894 [info ] [MainThread]: Registered adapter: duckdb=1.8.1
+[0m08:01:56.526235 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m08:01:56.630724 [debug] [MainThread]: Using duckdb connection "debug"
+[0m08:01:56.633197 [debug] [MainThread]: On debug: select 1 as id
+[0m08:01:56.636008 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m08:01:56.659003 [debug] [MainThread]: SQL status: OK in 0.023 seconds
+[0m08:01:56.662311 [debug] [MainThread]: On debug: Close
+[0m08:01:56.668004 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m08:01:56.670613 [info ] [MainThread]: [32mAll checks passed![0m
+[0m08:01:56.674086 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.64495397, "process_user_time": 1.925934, "process_kernel_time": 0.784044, "process_mem_max_rss": "153324", "process_in_blocks": "57831", "process_out_blocks": "432"}
+[0m08:01:56.676379 [debug] [MainThread]: Command `dbt debug` succeeded at 08:01:56.676240 after 0.65 seconds
+[0m08:01:56.678596 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m08:01:56.680647 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x770071468190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x770071009190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x770071008cd0>]}
+[0m08:01:56.682756 [debug] [MainThread]: Flushing usage events
+[0m08:02:05.695242 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d43189f1d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d431ac2810>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d431987f90>]}
+
+
+============================== 08:02:05.698261 | f350dd9d-6efb-4140-8ef3-2bb5223b6343 ==============================
+[0m08:02:05.698261 [info ] [MainThread]: Running with dbt=1.8.4
+[0m08:02:05.700257 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/root/.dbt', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/workspace/dbt_project/mercado/logs', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'invocation_command': 'dbt run', 'log_format': 'default', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m08:02:05.913477 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f350dd9d-6efb-4140-8ef3-2bb5223b6343', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d4287e0d90>]}
+[0m08:02:05.949560 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f350dd9d-6efb-4140-8ef3-2bb5223b6343', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d433c1f150>]}
+[0m08:02:05.952793 [info ] [MainThread]: Registered adapter: duckdb=1.8.1
+[0m08:02:06.003094 [debug] [MainThread]: checksum: 54398663eddc8e4ac172fdab397e09b2aa6984947a84e6ec7983096c3fae7b7a, vars: {}, profile: , target: , version: 1.8.4
+[0m08:02:06.009336 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m08:02:06.011680 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'f350dd9d-6efb-4140-8ef3-2bb5223b6343', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d431959050>]}
+[0m08:02:07.004691 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.mercado.intermediate
+- models.mercado.marts
+- models.mercado.staging
+[0m08:02:07.023382 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f350dd9d-6efb-4140-8ef3-2bb5223b6343', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d42844f210>]}
+[0m08:02:07.241998 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f350dd9d-6efb-4140-8ef3-2bb5223b6343', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d42838db10>]}
+[0m08:02:07.244563 [info ] [MainThread]: Found 7 sources, 421 macros
+[0m08:02:07.246755 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f350dd9d-6efb-4140-8ef3-2bb5223b6343', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d428659f90>]}
+[0m08:02:07.250444 [info ] [MainThread]: 
+[0m08:02:07.253168 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m08:02:07.256849 [debug] [MainThread]: Command end result
+[0m08:02:07.389924 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 1.7503165, "process_user_time": 2.576052, "process_kernel_time": 0.248005, "process_mem_max_rss": "150392", "process_in_blocks": "2261", "process_out_blocks": "24"}
+[0m08:02:07.393478 [debug] [MainThread]: Command `dbt run` succeeded at 08:02:07.393143 after 1.75 seconds
+[0m08:02:07.396093 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d4318f2e90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d4318f1190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70d4319f9350>]}
+[0m08:02:07.399230 [debug] [MainThread]: Flushing usage events
+[0m08:02:33.467467 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c1358f99650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c1357b761d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c1357cd8c50>]}
+
+
+============================== 08:02:33.475212 | e8c7f3be-ed09-4944-b809-d7840aa461f7 ==============================
+[0m08:02:33.475212 [info ] [MainThread]: Running with dbt=1.8.4
+[0m08:02:33.477149 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'profiles_dir': '/root/.dbt', 'log_path': '/workspace/dbt_project/mercado/logs', 'version_check': 'True', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'static_parser': 'True', 'invocation_command': 'dbt test', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m08:02:33.648563 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e8c7f3be-ed09-4944-b809-d7840aa461f7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c1357c27c10>]}
+[0m08:02:33.686351 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e8c7f3be-ed09-4944-b809-d7840aa461f7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c1359f33050>]}
+[0m08:02:33.690320 [info ] [MainThread]: Registered adapter: duckdb=1.8.1
+[0m08:02:33.743376 [debug] [MainThread]: checksum: 54398663eddc8e4ac172fdab397e09b2aa6984947a84e6ec7983096c3fae7b7a, vars: {}, profile: , target: , version: 1.8.4
+[0m08:02:34.129417 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m08:02:34.131895 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m08:02:34.136515 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.mercado.staging
+- models.mercado.intermediate
+- models.mercado.marts
+[0m08:02:34.149159 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e8c7f3be-ed09-4944-b809-d7840aa461f7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c134e64cf90>]}
+[0m08:02:34.387515 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e8c7f3be-ed09-4944-b809-d7840aa461f7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c134e5e2950>]}
+[0m08:02:34.391802 [info ] [MainThread]: Found 7 sources, 421 macros
+[0m08:02:34.396830 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e8c7f3be-ed09-4944-b809-d7840aa461f7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c134e883ad0>]}
+[0m08:02:34.404827 [info ] [MainThread]: 
+[0m08:02:34.411366 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m08:02:34.419703 [debug] [MainThread]: Command end result
+[0m08:02:34.692188 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 1.2935425, "process_user_time": 2.227824, "process_kernel_time": 0.223181, "process_mem_max_rss": "151972", "process_in_blocks": "2043", "process_out_blocks": "0"}
+[0m08:02:34.694974 [debug] [MainThread]: Command `dbt test` succeeded at 08:02:34.694849 after 1.30 seconds
+[0m08:02:34.696757 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c135d1cba50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c135d1cae90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c135d1cbed0>]}
+[0m08:02:34.698775 [debug] [MainThread]: Flushing usage events
+[0m08:03:12.236532 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226f8c5f90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226fc17f90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226f97d3d0>]}
+
+
+============================== 08:03:12.240020 | 2e6a570d-f1f6-4dc0-9717-70a50120c375 ==============================
+[0m08:03:12.240020 [info ] [MainThread]: Running with dbt=1.8.4
+[0m08:03:12.242273 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'profiles_dir': '/root/.dbt', 'log_path': '/workspace/dbt_project/mercado/logs', 'debug': 'False', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'log_format': 'default', 'static_parser': 'True', 'introspect': 'True', 'invocation_command': 'dbt docs generate', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'True'}
+[0m08:03:12.413652 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2e6a570d-f1f6-4dc0-9717-70a50120c375', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226f912510>]}
+[0m08:03:12.453689 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2e6a570d-f1f6-4dc0-9717-70a50120c375', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d2271c3f450>]}
+[0m08:03:12.458163 [info ] [MainThread]: Registered adapter: duckdb=1.8.1
+[0m08:03:12.508048 [debug] [MainThread]: checksum: 54398663eddc8e4ac172fdab397e09b2aa6984947a84e6ec7983096c3fae7b7a, vars: {}, profile: , target: , version: 1.8.4
+[0m08:03:12.722696 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m08:03:12.723773 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m08:03:12.724731 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.mercado.staging
+- models.mercado.marts
+- models.mercado.intermediate
+[0m08:03:12.735303 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2e6a570d-f1f6-4dc0-9717-70a50120c375', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226f906910>]}
+[0m08:03:12.818756 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2e6a570d-f1f6-4dc0-9717-70a50120c375', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d22664b8f50>]}
+[0m08:03:12.822200 [info ] [MainThread]: Found 7 sources, 421 macros
+[0m08:03:12.824874 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2e6a570d-f1f6-4dc0-9717-70a50120c375', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d2266313490>]}
+[0m08:03:12.828525 [info ] [MainThread]: 
+[0m08:03:12.831052 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m08:03:12.836391 [debug] [MainThread]: Command end result
+[0m08:03:13.959974 [debug] [MainThread]: Acquiring new duckdb connection 'generate_catalog'
+[0m08:03:13.963020 [info ] [MainThread]: Building catalog
+[0m08:03:13.977333 [debug] [ThreadPool]: Acquiring new duckdb connection 'mercado.information_schema'
+[0m08:03:13.988328 [debug] [ThreadPool]: DuckDB adapter: Error running SQL: macro get_catalog
+[0m08:03:13.990964 [debug] [ThreadPool]: DuckDB adapter: Rolling back transaction.
+[0m08:03:14.093240 [warn ] [MainThread]: Encountered an error while generating catalog: Runtime Error
+  DuckDBConnectionManager environment requested before creation!
+[0m08:03:14.213377 [error] [MainThread]: dbt encountered 1 failure while writing the catalog
+[0m08:03:14.216237 [info ] [MainThread]: Catalog written to /workspace/dbt_project/mercado/target/catalog.json
+[0m08:03:14.218201 [debug] [MainThread]: Resource report: {"command_name": "generate", "command_wall_clock_time": 2.0274575, "process_user_time": 2.065098, "process_kernel_time": 0.277761, "process_mem_max_rss": "154952", "process_in_blocks": "3835", "command_success": false, "process_out_blocks": "0"}
+[0m08:03:14.220361 [debug] [MainThread]: Command `dbt docs generate` failed at 08:03:14.220193 after 2.03 seconds
+[0m08:03:14.222402 [debug] [MainThread]: Connection 'generate_catalog' was properly closed.
+[0m08:03:14.224447 [debug] [MainThread]: Connection 'mercado.information_schema' was properly closed.
+[0m08:03:14.226975 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226f996ed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d2266281bd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d226bfa6210>]}
+[0m08:03:14.229187 [debug] [MainThread]: Flushing usage events

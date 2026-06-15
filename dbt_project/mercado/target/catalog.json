@@ -1,0 +1,1 @@
+{"metadata": {"dbt_schema_version": "https://schemas.getdbt.com/dbt/catalog/v1.json", "dbt_version": "1.8.4", "generated_at": "2026-06-13T08:03:14.096181Z", "invocation_id": "2e6a570d-f1f6-4dc0-9717-70a50120c375", "env": {}}, "nodes": {}, "sources": {}, "errors": ["Runtime Error\n  DuckDBConnectionManager environment requested before creation!"]}

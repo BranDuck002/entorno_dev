@@ -1,0 +1,14 @@
+channel_raw_pattern,channel_normalized
+meli,MERCADOLIBRE
+ml,MERCADOLIBRE
+mercadolibre,MERCADOLIBRE
+mercado libre,MERCADOLIBRE
+amz,AMAZON
+amazon,AMAZON
+amazon mx,AMAZON
+amazon_mx,AMAZON
+tienda,TIENDA_PROPIA
+web,TIENDA_PROPIA
+propia,TIENDA_PROPIA
+store,TIENDA_PROPIA
+ecommerce,TIENDA_PROPIA

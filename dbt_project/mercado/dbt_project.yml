@@ -1,0 +1,59 @@
+name: 'mercado'
+version: '1.0.0'
+config-version: 2
+
+profile: 'mercado'
+
+model-paths: ["models"]
+seed-paths:  ["seeds"]
+test-paths:  ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# ── Variables de negocio configurables ───────────────────────────────────────
+# Ningún valor numérico que define una regla está hardcodeado en los modelos:
+# todo umbral/plazo/clasificación vive aquí (o en seeds). Cambiar en runtime:
+#   dbt run --vars '{"plazo_devolucion_dias": 15}'
+# Este es el punto de cambio CANONICO de las vars. profiles.yml mantiene un
+# espejo PARCIAL (sin min_ordenes_recurrencia ni estatus_pago_confirmado); ante
+# cualquier discrepancia, manda este archivo.
+vars:
+  # Regla 1: plazo de devolución que invalida una orden (días)
+  plazo_devolucion_dias:          30
+
+  # Regla 4: ventana default de cliente activo (meses)
+  ventana_cliente_activo_meses:   12
+
+  # Regla 7: días mínimos entre órdenes para contar como recurrencia
+  umbral_recompra_dias:           7
+
+  # Regla 7: órdenes válidas mínimas para considerar recurrente
+  min_ordenes_recurrencia:        2
+
+  # Reglas 1 y 6: estatus de pago crudos que se consideran "confirmado"
+  estatus_pago_confirmado:        ['confirmado', 'confirmed', 'pagado', 'paid']
+
+  # Regla 2: catálogo único de canales normalizados (default OTRO fuera de esta lista)
+  canales_validos:                ['MERCADOLIBRE', 'AMAZON', 'TIENDA_PROPIA']
+
+# ── Configuración de materializaciones por capa ───────────────────────────────
+models:
+  mercado:
+    staging:
+      +materialized: view
+      +schema: staging
+
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+
+    marts:
+      +materialized: table
+      +schema: marts
+
+# Seeds de configuración de reglas de negocio -> schema dedicado.
+seeds:
+  mercado:
+    +schema: config
